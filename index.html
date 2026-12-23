@@ -3,633 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skybricks Infrastructure & Manpower | Architectural Developments</title>
+  <title>Skybricks Infrastructure &amp; Manpower</title>
   <style>
-    :root {
-      --navy: #0f233c;
-      --navy-light: #183458;
-      --gold: #c9a24b;
-      --gold-hover: #b38c38;
-      --bg-light: #f4f6f9;
-      --text-dark: #1e293b;
-      --text-muted: #475569;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      color: var(--text-dark);
-      background-color: var(--white);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    header {
-      background-color: var(--navy);
-      color: var(--white);
-      padding: 1rem 5%;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--white);
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      color: var(--gold);
-      font-size: 1.1rem;
-    }
-
-    .brand-text h1 {
-      font-size: 1.15rem;
-      letter-spacing: 1px;
-      line-height: 1.1;
-    }
-
-    .brand-text span {
-      font-size: 0.7rem;
-      color: var(--gold);
-      letter-spacing: 1.5px;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: var(--white);
-      text-align: center;
-      padding: 5rem 5% 4.5rem;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0.35rem 1rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      margin-bottom: 1.25rem;
-      text-transform: uppercase;
-    }
-
-    .hero h2 {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.5px;
-    }
-
-    .hero p.tagline {
-      color: var(--gold);
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p.subtitle {
-      max-width: 680px;
-      margin: 0 auto 2rem;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.85rem 1.75rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-gold {
-      background-color: var(--gold);
-      color: var(--navy);
-    }
-
-    .btn-gold:hover {
-      background-color: var(--gold-hover);
-      color: var(--white);
-    }
-
-    .btn-outline {
-      border: 1.5px solid var(--white);
-      color: var(--white);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      background-color: var(--white);
-      color: var(--navy);
-    }
-
-    /* Sections General */
-    section {
-      padding: 4.5rem 5%;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 3rem;
-    }
-
-    .section-header h3 {
-      color: var(--navy);
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header .divider {
-      width: 60px;
-      height: 3px;
-      background-color: var(--gold);
-      margin: 0.75rem auto 1rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-    }
-
-    /* About & Stats */
-    .about {
-      background-color: var(--bg-light);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .stat-card {
-      background: var(--white);
-      padding: 2rem 1.5rem;
-      border-radius: 8px;
-      text-align: center;
-      border-bottom: 4px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .stat-card h4 {
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-card p {
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .service-card {
-      background: var(--white);
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 2rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(15, 35, 60, 0.1);
-      border-color: var(--gold);
-    }
-
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      background-color: var(--navy);
-      color: var(--gold);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .service-card h4 {
-      color: var(--navy);
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .service-card ul {
-      list-style: none;
-      color: var(--text-dark);
-      font-size: 0.9rem;
-    }
-
-    .service-card ul li {
-      padding: 0.25rem 0;
-      padding-left: 1.25rem;
-      position: relative;
-    }
-
-    .service-card ul li::before {
-      content: "▪";
-      color: var(--gold);
-      position: absolute;
-      left: 0;
-    }
-
-    /* Contact & Consultation */
-    .contact {
-      background-color: var(--navy);
-      color: var(--white);
-    }
-
-    .contact .section-header h3 {
-      color: var(--white);
-    }
-
-    .contact .section-header p {
-      color: #cbd5e1;
-    }
-
-    .contact-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .contact-info {
-      background-color: var(--navy-light);
-      padding: 2rem;
-      border-radius: 10px;
-      border-left: 4px solid var(--gold);
-    }
-
-    .contact-info h4 {
-      color: var(--gold);
-      font-size: 1.3rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .info-item {
-      margin-bottom: 1.25rem;
-    }
-
-    .info-item strong {
-      display: block;
-      color: var(--gold);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .info-item a, .info-item span {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 1rem;
-    }
-
-    .info-item a:hover {
-      text-decoration: underline;
-    }
-
-    .contact-form {
-      background: var(--white);
-      padding: 2rem;
-      border-radius: 10px;
-      color: var(--text-dark);
-    }
-
-    .contact-form h4 {
-      color: var(--navy);
-      font-size: 1.3rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      color: var(--navy);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--navy);
-    }
-
-    .form-submit {
-      width: 100%;
-      background-color: var(--navy);
-      color: var(--white);
-      padding: 0.9rem;
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .form-submit:hover {
-      background-color: var(--navy-light);
-    }
-
-    /* Footer */
-    footer {
-      background-color: #091526;
-      color: #94a3b8;
-      text-align: center;
-      padding: 1.5rem 5%;
-      font-size: 0.9rem;
-    }
-
-    footer span {
-      color: var(--gold);
-    }
-
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-      }
-      .hero h2 {
-        font-size: 1.9rem;
-      }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f6f9; color: #1b263b; line-height: 1.6; }
+    header { background: #0d1b2a; color: #ffffff; padding: 32px 20px; text-align: center; border-bottom: 4px solid #d4af37; }
+    header h1 { font-size: 1.8rem; color: #d4af37; margin-bottom: 8px; }
+    header p { font-size: 1rem; color: #e0e1dd; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #ffffff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    h2 { color: #0d1b2a; margin-bottom: 12px; border-left: 4px solid #d4af37; padding-left: 10px; font-size: 1.35rem; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 8px; font-size: 1rem; }
+    .btn { display: inline-block; width: 100%; text-align: center; padding: 14px 20px; font-size: 1.05rem; font-weight: bold; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; margin-top: 10px; }
+    .btn-whatsapp { background: #25d366; color: #ffffff; }
+    .btn-primary { background: #0d1b2a; color: #d4af37; border: 2px solid #d4af37; }
+    input, select, textarea { width: 100%; padding: 12px; margin-top: 6px; margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    label { font-weight: bold; font-size: 0.95rem; }
+    footer { background: #0d1b2a; color: #e0e1dd; text-align: center; padding: 20px; font-size: 0.9rem; margin-top: 30px; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <a href="#" class="brand">
-      <div class="brand-icon">SB</div>
-      <div class="brand-text">
-        <h1>SKYBRICKS</h1>
-        <span>INFRASTRUCTURE &amp; MANPOWER</span>
-      </div>
+    <h1>Skybricks Infrastructure &amp; Manpower</h1>
+    <p>Architectural Developments Building The Future | 10+ Years of Experience</p>
+    <a class="btn btn-whatsapp" href="https://wa.me." target="_blank" rel="noopener">
+      Chat on WhatsApp
     </a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-badge">10+ Years of Excellence</div>
-    <h2>SKYBRICKS INFRASTRUCTURE &amp; MANPOWER</h2>
-    <p class="tagline">Architectural Developments • Building The Future</p>
-    <p class="subtitle">
-      Delivering end-to-end residential and commercial architecture, civil infrastructure construction, and skilled manpower solutions across Bihar and beyond.
-    </p>
-    <div class="hero-buttons">
-      <a href="https://wa.me" target="_blank" class="btn btn-gold">Chat on WhatsApp</a>
-      <a href="#contact" class="btn btn-outline">Request Consultation</a>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="about">
-    <div class="section-header">
-      <h3>Why Choose Skybricks</h3>
-      <div class="divider"></div>
-      <p>With over a decade of hands-on industry experience, we combine modern architectural vision with reliable civil execution and certified workforce deployment.</p>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <h4>10+</h4>
-        <p>Years of Experience</p>
-      </div>
-      <div class="stat-card">
-        <h4>3 Core</h4>
-        <p>Specialized Divisions</p>
-      </div>
-      <div class="stat-card">
-        <h4>100%</h4>
-        <p>Quality &amp; Safety Focus</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services">
-    <div class="section-header">
-      <h3>Our Core Divisions</h3>
-      <div class="divider"></div>
-      <p>Comprehensive solutions tailored for residential homeowners, commercial developers, and industrial contractors.</p>
-    </div>
-    <div class="services-grid">
-      <!-- Architecture -->
-      <div class="service-card">
-        <div class="service-icon">🏛️</div>
-        <h4>Architecture &amp; Design</h4>
-        <p>Modern, functional, and structural planning for residential and commercial spaces.</p>
-        <ul>
-          <li>Residential Homes &amp; Villas</li>
-          <li>Commercial Complexes &amp; Offices</li>
-          <li>2D Floor Plans &amp; 3D Elevations</li>
-          <li>Interior &amp; Space Optimization</li>
-        </ul>
-      </div>
-
-      <!-- Civil Infrastructure -->
-      <div class="service-card">
-        <div class="service-icon">🏗️</div>
-        <h4>Civil Infrastructure</h4>
-        <p>Durable construction execution built to strict engineering and safety standards.</p>
-        <ul>
-          <li>Turnkey Building Construction</li>
-          <li>Structural &amp; Foundation Works</li>
-          <li>Commercial &amp; Industrial Projects</li>
-          <li>Renovation &amp; Site Supervision</li>
-        </ul>
-      </div>
-
-      <!-- Manpower Services -->
-      <div class="service-card">
-        <div class="service-icon">👷</div>
-        <h4>Manpower Services</h4>
-        <p>Reliable, vetted, and skilled technical and site workforce on demand.</p>
-        <ul>
-          <li>Civil Engineers &amp; Site Supervisors</li>
-          <li>Skilled Masons, Carpenters &amp; Welders</li>
-          <li>Electricians &amp; Plumbers</li>
-          <li>General Construction Workforce</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <div class="section-header">
-      <h3>Get In Touch</h3>
-      <div class="divider"></div>
-      <p>Ready to start your project or hire skilled manpower? Reach out directly or send us an inquiry.</p>
+  <div class="container">
+    <div class="card">
+      <h2>Our Services</h2>
+      <ul>
+        <li><strong>Residential &amp; Commercial Architecture:</strong> Modern building plans, 3D elevation, and structural design.</li>
+        <li><strong>Civil Infrastructure:</strong> Complete construction, site execution, and renovation projects.</li>
+        <li><strong>Manpower Services:</strong> Skilled engineers, supervisors, masons, and construction workforce supply.</li>
+      </ul>
     </div>
 
-    <div class="contact-container">
-      <!-- Contact Details -->
-      <div class="contact-info">
-        <h4>Contact Information</h4>
-        <div class="info-item">
-          <strong>Phone &amp; WhatsApp</strong>
-          <a href="tel:+918076330338">+91 80763 30338</a>
-        </div>
-        <div class="info-item">
-          <strong>Email Address</strong>
-          <a href="mailto:skybricksinfrastructure@gmail.com">skybricksinfrastructure@gmail.com</a>
-        </div>
-        <div class="info-item">
-          <strong>Website</strong>
-          <a href="https://github.io" target="_blank">www.skybricks.com</a>
-        </div>
-        <div class="info-item">
-          <strong>Head Office</strong>
-          <span>04, Bharaulli, Guthani, Siwan, Bihar.</span>
-        </div>
-      </div>
+    <div class="card">
+      <h2>Request Consultation</h2>
+      <form onsubmit="sendToWhatsApp(event)">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
 
-      <!-- Inquiry Form -->
-      <div class="contact-form">
-        <h4>Project &amp; Manpower Inquiry</h4>
-        <form id="inquiryForm" onsubmit="sendToWhatsApp(event)">
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" placeholder="Enter your phone number" required />
-          </div>
-          <div class="form-group">
-            <label for="service">Service Required</label>
-            <select id="service" required>
-              <option value="" disabled selected>Select a service...</option>
-              <option value="Residential Architecture & Construction">Residential Architecture &amp; Construction</option>
-              <option value="Commercial Architecture & Construction">Commercial Architecture &amp; Construction</option>
-              <option value="Civil Infrastructure Project">Civil Infrastructure Project</option>
-              <option value="Manpower Supply Services">Manpower Supply Services</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Project Details</label>
-            <textarea id="message" rows="3" placeholder="Tell us about your project location, timeline, or manpower needs..." required></textarea>
-          </div>
-          <button type="submit" class="form-submit">Send Inquiry via WhatsApp</button>
-        </form>
-      </div>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required />
+
+        <label for="service">Service Needed</label>
+        <select id="service">
+          <option value="Residential Architecture">Residential Architecture</option>
+          <option value="Commercial Architecture">Commercial Architecture</option>
+          <option value="Civil Infrastructure">Civil Infrastructure</option>
+          <option value="Manpower Services">Manpower Services</option>
+        </select>
+
+        <label for="details">Project Details</label>
+        <textarea id="details" rows="3" placeholder="Tell us about your project or manpower requirement"></textarea>
+
+        <button type="submit" class="btn btn-primary">Request Consultation</button>
+      </form>
     </div>
-  </section>
 
-  <!-- Footer -->
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p><strong>Phone / WhatsApp:</strong> +91 80763 30338</p>
+      <p><strong>Email:</strong> skybricksinfrastructure@gmail.com</p>
+      <p><strong>Office Address:</strong> 04, Bharauli, Guthani, Siwan, Bihar.</p>
+    </div>
+  </div>
+
   <footer>
-    <p>&copy; 2026 <span>Skybricks Infrastructure &amp; Manpower</span>. All Rights Reserved. | 04, Bharaulli, Guthani, Siwan, Bihar.</p>
+    &copy; 2026 Skybricks Infrastructure &amp; Manpower. All Rights Reserved.
   </footer>
 
   <script>
     function sendToWhatsApp(event) {
       event.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const service = document.getElementById('service').value;
-      const message = document.getElementById('message').value.trim();
+      var name = document.getElementById("name").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var service = document.getElementById("service").value;
+      var details = document.getElementById("details").value.trim();
 
-      const text = `Hello Skybricks Infrastructure & Manpower,%0A%0A*New Website Inquiry*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Details:* ${encodeURIComponent(message)}`;
-      window.open(`https://wa.me{text}`, '_blank');
+      var message = "Hello Skybricks, I would like to request a consultation.\n"
+        + "Name: " + name + "\n"
+        + "Phone: " + phone + "\n"
+        + "Service: " + service + "\n"
+        + "Details: " + (details || "N/A");
+
+      var url = "https://wa.me" + encodeURIComponent(message);
+      window.open(url, "_blank");
     }
   </script>
 
 </body>
 </html>
-
