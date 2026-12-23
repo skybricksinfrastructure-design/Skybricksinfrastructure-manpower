@@ -4,20 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Skybricks Infrastructure & Manpower | Building the Future</title>
-
-<meta name="description" content="Skybricks Infrastructure & Manpower - Architecture, Civil Construction, Infrastructure and Skilled Manpower Services in Bihar and across India.">
+<title>Skybricks Infrastructure & Manpower</title>
+<meta name="description" content="Skybricks Infrastructure & Manpower - Architecture, Civil Construction, Infrastructure and Skilled Manpower Services.">
 
 <style>
 :root {
-  --navy:#091a33;
-  --blue:#142e50;
+  --navy:#0b1c36;
+  --blue:#152c4f;
   --gold:#d4af37;
-  --gold-light:#f0d77b;
-  --white:#ffffff;
-  --light:#f5f7fa;
-  --text:#253247;
+  --white:#fff;
+  --light:#f6f8fb;
+  --text:#263246;
   --muted:#68778b;
 }
 
@@ -25,12 +22,10 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:Arial, Helvetica, sans-serif;
+  font-family:Arial, sans-serif;
 }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   background:var(--light);
@@ -38,14 +33,10 @@ body {
   line-height:1.7;
 }
 
-a {
-  text-decoration:none;
-}
-
 header {
   background:var(--navy);
   color:white;
-  padding:16px 6%;
+  padding:17px 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -57,101 +48,92 @@ header {
 }
 
 .logo {
-  font-size:22px;
-  font-weight:800;
+  font-size:21px;
+  font-weight:bold;
   letter-spacing:1px;
 }
 
-.logo span {
-  color:var(--gold);
-}
+.logo span { color:var(--gold); }
 
 .logo small {
   display:block;
   font-size:10px;
   letter-spacing:3px;
   color:#ddd;
-  font-weight:400;
 }
 
 nav {
   display:flex;
+  gap:22px;
   flex-wrap:wrap;
-  gap:24px;
 }
 
 nav a {
   color:white;
+  text-decoration:none;
   font-size:14px;
   font-weight:bold;
-  transition:.3s;
 }
 
-nav a:hover {
-  color:var(--gold);
-}
+nav a:hover { color:var(--gold); }
 
 .hero {
-  min-height:580px;
+  min-height:550px;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
+  padding:80px 7%;
   color:white;
-  padding:90px 7%;
   background:
-    linear-gradient(rgba(5,18,38,.88),rgba(9,26,51,.94)),
-    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+  linear-gradient(rgba(5,18,38,.88),rgba(9,26,51,.93)),
+  url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
   background-size:cover;
   background-position:center;
 }
 
-.hero-content {
-  max-width:850px;
-}
+.hero-content { max-width:850px; }
 
 .tag {
   display:inline-block;
   border:1px solid var(--gold);
-  color:var(--gold-light);
+  color:var(--gold);
   padding:7px 20px;
   border-radius:30px;
   margin-bottom:22px;
   font-size:13px;
-  letter-spacing:1px;
 }
 
 .hero h1 {
-  font-size:48px;
+  font-size:46px;
   line-height:1.2;
   margin-bottom:20px;
 }
 
-.hero h1 span {
-  color:var(--gold);
-}
+.hero h1 span { color:var(--gold); }
 
 .hero p {
   color:#d5dce8;
   font-size:17px;
-  margin-bottom:30px;
+  margin-bottom:28px;
 }
 
 .buttons {
   display:flex;
-  gap:15px;
   justify-content:center;
+  gap:15px;
   flex-wrap:wrap;
 }
 
 .btn {
-  padding:13px 25px;
   display:inline-block;
-  border-radius:5px;
+  padding:13px 25px;
+  border-radius:6px;
   font-weight:bold;
-  transition:.3s;
-  border:2px solid var(--gold);
+  text-decoration:none;
   cursor:pointer;
+  border:2px solid var(--gold);
+  transition:.3s;
 }
 
 .btn-gold {
@@ -160,7 +142,7 @@ nav a:hover {
 }
 
 .btn-gold:hover {
-  background:var(--gold-light);
+  background:#f0d77b;
   transform:translateY(-3px);
 }
 
@@ -175,38 +157,36 @@ nav a:hover {
 }
 
 section {
-  padding:80px 7%;
-  scroll-margin-top:80px;
+  padding:75px 7%;
+  scroll-margin-top:85px;
 }
 
-.section-heading {
+.heading {
   text-align:center;
-  margin-bottom:45px;
+  margin-bottom:40px;
 }
 
-.section-heading span {
-  color:#b28b20;
+.heading span {
+  color:#a78321;
   font-size:13px;
   font-weight:bold;
   letter-spacing:2px;
 }
 
-.section-heading h2 {
-  font-size:34px;
+.heading h2 {
   color:var(--navy);
+  font-size:33px;
   margin:8px 0;
 }
 
-.section-heading p {
-  color:var(--muted);
-}
+.heading p { color:var(--muted); }
 
 .stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
   background:var(--navy);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:20px;
   padding:35px 7%;
-  gap:25px;
   text-align:center;
 }
 
@@ -215,10 +195,7 @@ section {
   font-size:34px;
 }
 
-.stat p {
-  color:white;
-  font-size:14px;
-}
+.stat p { color:white; }
 
 .services {
   display:grid;
@@ -226,72 +203,59 @@ section {
   gap:25px;
 }
 
-.service-card {
+.card {
   background:white;
   padding:30px;
   border-radius:10px;
   border-bottom:4px solid var(--gold);
-  box-shadow:0 8px 25px rgba(0,0,0,.06);
+  box-shadow:0 5px 20px rgba(0,0,0,.06);
   transition:.3s;
 }
 
-.service-card:hover {
-  transform:translateY(-8px);
-  box-shadow:0 12px 30px rgba(0,0,0,.12);
+.card:hover { transform:translateY(-6px); }
+
+.icon {
+  font-size:35px;
+  margin-bottom:15px;
 }
 
-.service-icon {
-  width:60px;
-  height:60px;
-  border-radius:10px;
-  background:#f6edcf;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:29px;
-  margin-bottom:20px;
-}
-
-.service-card h3 {
+.card h3 {
   color:var(--navy);
-  margin-bottom:12px;
   font-size:21px;
+  margin-bottom:12px;
 }
 
-.service-card p {
+.card p {
   color:var(--muted);
   font-size:14px;
   margin-bottom:20px;
 }
 
-.service-card a {
-  color:#9b7719;
+.card a {
+  color:#987317;
   font-weight:bold;
+  text-decoration:none;
 }
 
-.about {
-  background:white;
-}
+.about { background:white; }
 
 .about-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:45px;
+  gap:40px;
   align-items:center;
 }
 
 .about-image {
-  min-height:350px;
+  min-height:330px;
   border-radius:12px;
-  background:
-    linear-gradient(rgba(9,26,51,.15),rgba(9,26,51,.15)),
-    url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85");
+  background:url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80");
   background-size:cover;
   background-position:center;
 }
 
 .about-content h2 {
-  font-size:33px;
+  font-size:32px;
   color:var(--navy);
   margin-bottom:15px;
 }
@@ -302,10 +266,10 @@ section {
 }
 
 .features {
-  margin-top:20px;
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:15px;
+  margin:20px 0;
 }
 
 .feature {
@@ -314,9 +278,7 @@ section {
   font-size:14px;
 }
 
-.why {
-  background:#eef2f7;
-}
+.why { background:#edf1f7; }
 
 .why-grid {
   display:grid;
@@ -327,8 +289,8 @@ section {
 .why-card {
   background:white;
   padding:25px;
-  border-radius:8px;
   text-align:center;
+  border-radius:9px;
 }
 
 .why-card h3 {
@@ -337,58 +299,53 @@ section {
 }
 
 .why-card p {
-  font-size:14px;
   color:var(--muted);
+  font-size:14px;
 }
 
-.contact {
-  background:white;
-}
+.contact { background:white; }
 
 .contact-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:35px;
+  gap:30px;
 }
 
 .contact-info {
   background:var(--navy);
   color:white;
-  padding:35px;
+  padding:30px;
   border-radius:10px;
 }
 
 .contact-info h3 {
   color:var(--gold);
   font-size:23px;
-  margin-bottom:25px;
+  margin-bottom:20px;
 }
 
 .contact-item {
-  margin-bottom:22px;
+  margin-bottom:20px;
   overflow-wrap:anywhere;
 }
 
 .contact-item strong {
   display:block;
-  color:var(--gold-light);
-  margin-bottom:4px;
+  color:var(--gold);
 }
 
-.contact-item a {
-  color:white;
-}
+.contact-item a { color:white; }
 
 form {
-  background:#f8f9fb;
-  padding:30px;
+  background:#f7f8fa;
+  padding:28px;
   border-radius:10px;
 }
 
 form h3 {
   color:var(--navy);
-  margin-bottom:20px;
   font-size:23px;
+  margin-bottom:20px;
 }
 
 form label {
@@ -396,7 +353,7 @@ form label {
   color:var(--navy);
   font-size:14px;
   font-weight:bold;
-  margin-bottom:6px;
+  margin-bottom:5px;
 }
 
 form input,
@@ -404,9 +361,9 @@ form select,
 form textarea {
   width:100%;
   padding:13px;
+  margin-bottom:16px;
   border:1px solid #d5dbe4;
   border-radius:5px;
-  margin-bottom:17px;
   font-size:15px;
   background:white;
 }
@@ -417,13 +374,11 @@ form textarea:focus {
   outline:2px solid var(--gold);
 }
 
-form button {
-  width:100%;
-}
+form button { width:100%; }
 
 footer {
   background:#061326;
-  color:#cbd3df;
+  color:#ddd;
   text-align:center;
   padding:35px 6%;
 }
@@ -433,19 +388,17 @@ footer strong {
   font-size:19px;
 }
 
-.footer-links {
-  margin:15px 0;
-}
+.footer-links { margin:15px 0; }
 
 .footer-links a {
   color:white;
-  margin:0 10px;
-  font-size:14px;
+  margin:0 9px;
+  text-decoration:none;
 }
 
 .whatsapp-float {
   position:fixed;
-  right:20px;
+  right:18px;
   bottom:20px;
   z-index:2000;
   background:#25D366;
@@ -453,18 +406,15 @@ footer strong {
   padding:14px 20px;
   border-radius:40px;
   font-weight:bold;
-  box-shadow:0 5px 15px rgba(0,0,0,.25);
-}
-
-.whatsapp-float:hover {
-  background:#128C7E;
+  text-decoration:none;
+  box-shadow:0 4px 15px rgba(0,0,0,.25);
 }
 
 @media(max-width:700px) {
   header {
     justify-content:center;
-    gap:12px;
     text-align:center;
+    gap:12px;
   }
 
   nav {
@@ -472,30 +422,15 @@ footer strong {
     gap:14px;
   }
 
-  .hero {
-    min-height:500px;
-    padding:70px 6%;
-  }
+  .hero h1 { font-size:34px; }
 
-  .hero h1 {
-    font-size:34px;
-  }
+  .hero { min-height:470px; }
 
-  .hero p {
-    font-size:15px;
-  }
+  section { padding:55px 6%; }
 
-  section {
-    padding:60px 6%;
-  }
+  .heading h2 { font-size:27px; }
 
-  .section-heading h2 {
-    font-size:28px;
-  }
-
-  .features {
-    grid-template-columns:1fr;
-  }
+  .features { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -511,13 +446,13 @@ footer strong {
   <nav>
     <a href="#home">Home</a>
     <a href="#services">Services</a>
-    <a href="#about">About Us</a>
+    <a href="#about">About</a>
     <a href="#why">Why Us</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<!-- HERO SECTION -->
+<!-- HOME -->
 <div class="hero" id="home">
   <div class="hero-content">
 
@@ -529,16 +464,15 @@ footer strong {
     </h1>
 
     <p>
-      Skybricks Infrastructure & Manpower delivers professional
-      architecture, civil construction, infrastructure development
-      and skilled manpower solutions.
+      Delivering trusted residential and commercial architecture,
+      civil infrastructure and skilled technical manpower
+      across Bihar and beyond.
     </p>
 
     <div class="buttons">
       <a class="btn btn-gold"
          href="https://wa.me/918076330338"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
         Chat on WhatsApp
       </a>
 
@@ -550,11 +484,11 @@ footer strong {
   </div>
 </div>
 
-<!-- STATS -->
+<!-- COMPANY STATS -->
 <div class="stats">
   <div class="stat">
     <h2>10+</h2>
-    <p>Years of Experience</p>
+    <p>Years Experience</p>
   </div>
 
   <div class="stat">
@@ -564,7 +498,7 @@ footer strong {
 
   <div class="stat">
     <h2>100%</h2>
-    <p>Commitment to Quality</p>
+    <p>Quality Commitment</p>
   </div>
 
   <div class="stat">
@@ -576,62 +510,59 @@ footer strong {
 <!-- SERVICES -->
 <section id="services">
 
-  <div class="section-heading">
+  <div class="heading">
     <span>WHAT WE DO</span>
     <h2>Our Core Services</h2>
-    <p>Integrated solutions for every stage of development.</p>
+    <p>Professional solutions for residential, commercial and infrastructure projects.</p>
   </div>
 
   <div class="services">
 
-    <div class="service-card">
-      <div class="service-icon">🏛️</div>
-
+    <div class="card">
+      <div class="icon">🏛️</div>
       <h3>Architecture & Design</h3>
 
       <p>
-        Modern residential and commercial floor plans,
-        architectural elevations, 3D visualization and
-        structural design tailored to your needs and budget.
+        Residential floor plans, commercial building elevations,
+        3D visualization and structural design tailored to
+        your space and budget.
       </p>
 
-      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20need%20Architecture%20%26%20Design%20services."
+      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20am%20interested%20in%20Architecture%20and%20Design."
          target="_blank" rel="noopener noreferrer">
-        Discuss Your Project →
+        Inquire on WhatsApp →
       </a>
     </div>
 
-    <div class="service-card">
-      <div class="service-icon">🏗️</div>
-
+    <div class="card">
+      <div class="icon">🏗️</div>
       <h3>Civil & Infrastructure</h3>
 
       <p>
         Turnkey residential and commercial construction,
-        roadworks, site development, civil engineering
-        and quality-focused project execution.
+        roadworks, site development and civil engineering
+        execution.
       </p>
 
-      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20need%20Civil%20%26%20Infrastructure%20services."
+      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20am%20interested%20in%20Civil%20and%20Infrastructure."
          target="_blank" rel="noopener noreferrer">
-        Discuss Your Project →
+        Inquire on WhatsApp →
       </a>
     </div>
 
-    <div class="service-card">
-      <div class="service-icon">👷</div>
-
+    <div class="card">
+      <div class="icon">👷</div>
       <h3>Technical & Skilled Manpower</h3>
 
       <p>
-        Deployment of site engineers, supervisors, masons,
-        welders, electricians and trained construction
-        professionals for projects of all sizes.
+        Site engineers, supervisors, masons, welders,
+        electricians and trained construction workforce
+        for projects of any scale.
       </p>
 
-      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20need%20Skilled%20Manpower%20services."
+      <a href="https://wa.me/918076330338?text=Hello%20Skybricks%2C%20I%20am%20interested%20in%20Skilled%20Manpower."
          target="_blank" rel="noopener noreferrer">
-        Discuss Your Project →
+        Inquire on WhatsApp →
       </a>
     </div>
 
@@ -647,7 +578,7 @@ footer strong {
 
     <div class="about-content">
 
-      <div class="section-heading" style="text-align:left;margin-bottom:15px;">
+      <div class="heading" style="text-align:left;margin-bottom:15px;">
         <span>ABOUT OUR COMPANY</span>
       </div>
 
@@ -673,8 +604,6 @@ footer strong {
         <div class="feature">✓ Integrated Solutions</div>
       </div>
 
-      <br>
-
       <a href="#contact" class="btn btn-gold">
         Work With Us
       </a>
@@ -683,25 +612,25 @@ footer strong {
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
+<!-- WHY US -->
 <section class="why" id="why">
 
-  <div class="section-heading">
+  <div class="heading">
     <span>OUR COMMITMENT</span>
     <h2>Why Choose Skybricks?</h2>
-    <p>Our approach is built on trust, expertise and execution.</p>
+    <p>Built on trust, experience and quality execution.</p>
   </div>
 
   <div class="why-grid">
 
     <div class="why-card">
       <h3>10+ Years Experience</h3>
-      <p>Industry experience across construction and infrastructure.</p>
+      <p>Industry experience in construction and infrastructure.</p>
     </div>
 
     <div class="why-card">
       <h3>Expert Team</h3>
-      <p>Professional technical and skilled workforce solutions.</p>
+      <p>Technical professionals and skilled manpower.</p>
     </div>
 
     <div class="why-card">
@@ -710,7 +639,7 @@ footer strong {
     </div>
 
     <div class="why-card">
-      <h3>End-to-End Solutions</h3>
+      <h3>Complete Solutions</h3>
       <p>Architecture, engineering and manpower under one roof.</p>
     </div>
 
@@ -720,10 +649,10 @@ footer strong {
 <!-- CONTACT -->
 <section class="contact" id="contact">
 
-  <div class="section-heading">
+  <div class="heading">
     <span>LET'S BUILD TOGETHER</span>
     <h2>Start Your Project</h2>
-    <p>Contact us for your next residential, commercial or infrastructure project.</p>
+    <p>Tell us about your project. Our team will be ready to discuss your requirements.</p>
   </div>
 
   <div class="contact-grid">
@@ -758,55 +687,52 @@ footer strong {
       </div>
 
       <div class="contact-item">
-        <strong>Working Area</strong>
+        <strong>Service Area</strong>
         Bihar and beyond.
       </div>
 
       <a href="https://wa.me/918076330338"
-         target="_blank"
-         rel="noopener noreferrer"
+         target="_blank" rel="noopener noreferrer"
          class="btn btn-gold">
         Direct WhatsApp Chat
       </a>
 
     </div>
 
+    <!-- INQUIRY FORM -->
     <form id="whatsappForm">
 
       <h3>Send Your Inquiry</h3>
 
       <label for="name">Your Full Name *</label>
       <input type="text" id="name"
-             placeholder="Enter your name" required>
+             placeholder="Enter your full name" required>
 
       <label for="phone">Your Phone Number *</label>
       <input type="tel" id="phone"
              placeholder="Enter your phone number"
-             pattern="[0-9+() -]{7,20}"
-             required>
+             pattern="[0-9+() -]{7,20}" required>
 
-      <label for="service">Select Service *</label>
-
+      <label for="service">Select Division *</label>
       <select id="service" required>
         <option value="">Choose a service</option>
-        <option>Architecture & Design</option>
-        <option>Civil & Infrastructure</option>
-        <option>Technical & Skilled Manpower</option>
-        <option>All Divisions / Turnkey Project</option>
+        <option value="Architecture & Design">Architecture & Design</option>
+        <option value="Civil & Infrastructure">Civil & Infrastructure</option>
+        <option value="Technical & Skilled Manpower">Technical & Skilled Manpower</option>
+        <option value="All Divisions / Turnkey Project">All Divisions / Turnkey Project</option>
       </select>
 
       <label for="projectType">Project Category *</label>
-
       <select id="projectType" required>
         <option value="">Choose project category</option>
-        <option>Residential</option>
-        <option>Commercial</option>
-        <option>Industrial / Infrastructure</option>
+        <option value="Residential">Residential</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Industrial / Infrastructure">Industrial / Infrastructure</option>
       </select>
 
       <label for="location">Project Location</label>
       <input type="text" id="location"
-             placeholder="Enter project location">
+             placeholder="Enter your project location">
 
       <label for="details">Project Details</label>
       <textarea id="details" rows="4"
@@ -844,16 +770,16 @@ footer strong {
 
 </footer>
 
-<!-- FLOATING WHATSAPP BUTTON -->
+<!-- FLOATING WHATSAPP -->
 <a href="https://wa.me/918076330338"
    class="whatsapp-float"
    target="_blank"
    rel="noopener noreferrer"
-   aria-label="Chat on WhatsApp">
+   aria-label="Chat with Skybricks on WhatsApp">
    WhatsApp Chat
 </a>
 
-<!-- WHATSAPP INQUIRY SCRIPT -->
+<!-- WHATSAPP FORM SCRIPT -->
 <script>
 document.getElementById("whatsappForm").addEventListener("submit", function(event) {
 
@@ -867,20 +793,19 @@ document.getElementById("whatsappForm").addEventListener("submit", function(even
   const details = document.getElementById("details").value.trim();
 
   if (!name || !phone || !service || !projectType) {
-    alert("Please complete all required fields.");
+    alert("Please fill in all required fields.");
     return;
   }
 
   const message =
     "HELLO SKYBRICKS INFRASTRUCTURE & MANPOWER!\n\n" +
     "NEW WEBSITE INQUIRY\n\n" +
-    "Name: " + name + "\n" +
+    "Customer Name: " + name + "\n" +
     "Customer Phone: " + phone + "\n" +
     "Service: " + service + "\n" +
     "Project Category: " + projectType + "\n" +
     "Project Location: " + (location || "Not provided") + "\n" +
-    "Project Details: " + (details || "Not provided") + "\n\n" +
-    "I would like to discuss my project.";
+    "Project Details: " + (details || "Not provided");
 
   const whatsappURL =
     "https://wa.me/918076330338?text=" +
