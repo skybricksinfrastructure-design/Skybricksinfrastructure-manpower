@@ -1,44 +1,468 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a32">
+<title>SKYBRICKS | Architecture, Civil & Staffing</title>
+<meta name="description" content="Skybricks Infrastructure & Manpower. Architectural Developments Building The Future. Serving Bihar and beyond.">
+
+<style>
+:root {
+  --navy:#071a32;
+  --navy2:#102b4b;
+  --gold:#d5ad58;
+  --grey:#e7e9ec;
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--navy);
+  color:white;
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#071a32;
+  border-bottom:2px solid var(--gold);
+}
+.nav{
+  max-width:1150px;margin:auto;padding:15px 22px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+}
+.brand{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.brand small{display:block;color:white;font-size:10px;letter-spacing:2px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:470px;
+  display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,#071a32 20%,#071a32df 65%,#071a3280),
+  repeating-linear-gradient(90deg,transparent 0,transparent 75px,#ffffff08 76px,#ffffff08 77px);
+}
+.hero-inner{max-width:1150px;width:100%;margin:auto;padding:75px 25px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.15;margin:18px 0}
+h1 span,.gold-text{color:var(--gold)}
+.hero p{max-width:650px;color:#d5deea;font-size:17px;margin-bottom:25px}
+.btn{
+ display:inline-block;padding:12px 23px;
+ background:var(--gold);color:var(--navy);
+ border-radius:4px;font-weight:bold;
+ border:1px solid var(--gold);cursor:pointer;
+}
+.btn-outline{background:transparent;color:white;margin-left:8px}
+.btn:hover{opacity:.85}
+section{padding:70px 22px}
+.container{max-width:1100px;margin:auto}
+.heading{text-align:center;margin-bottom:38px}
+.heading h2{font-size:34px;margin:8px 0}
+.heading p{color:#c2ccda}
+.about{background:#0c2340}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:35px;align-items:center}
+.about h2{font-size:34px;margin:12px 0}
+.about p{color:#d0d9e4;margin-bottom:14px}
+.highlight{
+ padding:30px;text-align:center;
+ border:1px solid #d5ad58;
+ border-radius:8px;background:#102b4b;
+}
+.highlight strong{font-size:48px;color:var(--gold);display:block}
+.highlight p{color:#fff}
+.divisions{background:#071a32}
+.division-buttons{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.division-btn{
+ background:#102b4b;color:white;
+ border:1px solid #b9a06b;padding:22px 10px;
+ border-radius:5px;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+.division-btn span{display:block;font-size:30px;margin-bottom:8px}
+.division-btn.active,.division-btn:hover{
+ background:var(--gold);color:#071a32;
+}
+.details-panel{
+ background:var(--grey);color:#182638;
+ padding:30px;border-radius:6px;
+ margin-top:18px;min-height:195px;
+}
+.details-panel h3{font-size:25px;color:#102b4b;margin-bottom:12px}
+.details-panel p{margin-bottom:12px}
+.details-panel ul{padding-left:22px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.details-panel li{padding:2px}
+.services{background:#0c2340}
+.service-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.service-card{
+ background:#102b4b;padding:25px;
+ border-top:3px solid var(--gold);border-radius:5px;
+}
+.service-card .icon{font-size:30px}
+.service-card h3{color:var(--gold);margin:10px 0}
+.service-card p{color:#d0d9e4;font-size:14px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why-card{padding:22px;border:1px solid #d5ad5860;border-radius:5px}
+.why-card h3{color:var(--gold);margin-bottom:8px}
+.why-card p{color:#cbd4df;font-size:14px}
+.contact{background:#0c2340}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}
+.contact-info h3{font-size:25px;color:var(--gold);margin-bottom:15px}
+.contact-info p{margin:14px 0;color:#e0e5ed;overflow-wrap:anywhere}
+.contact-info a:hover{color:var(--gold)}
+form{
+ background:#071a32;padding:25px;border-radius:7px;
+ border:1px solid #d5ad5860;
+}
+form h3{color:var(--gold);margin-bottom:15px}
+label{font-size:13px;color:#dce3ec}
+input,select,textarea{
+ width:100%;padding:12px;margin:6px 0 14px;
+ background:#102b4b;color:white;
+ border:1px solid #50647e;border-radius:4px;
+ font-size:15px;
+}
+textarea{min-height:105px;resize:vertical}
+form button{width:100%;font-size:15px}
+footer{
+ background:#040e1c;padding:28px 20px;
+ text-align:center;border-top:2px solid var(--gold);
+ color:#bbc6d5;font-size:13px;
+}
+footer strong{color:var(--gold)}
+.whatsapp{
+ position:fixed;right:18px;bottom:18px;
+ background:#20bf62;color:white;
+ padding:13px 19px;border-radius:30px;
+ font-weight:bold;z-index:30;
+ box-shadow:0 3px 12px #0007;
+}
+@media(max-width:750px){
+ .nav{flex-direction:column}
+ nav{justify-content:center;gap:13px}
+ nav a{font-size:12px}
+ .hero-inner{padding:65px 20px}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .division-buttons{grid-template-columns:1fr}
+ .service-grid,.why-grid{grid-template-columns:1fr}
+ .details-panel ul{grid-template-columns:1fr}
+ section{padding:52px 17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+<a class="brand" href="#home">
+SKYBRICKS
+<small>INFRASTRUCTURE & MANPOWER</small>
+</a>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#divisions">Divisions</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">10+ YEARS OF EXCELLENCE</div>
+<h1>SKYBRICKS<br><span>Building The Future</span></h1>
+<p>Architectural Developments Building The Future. Professional solutions in Architecture, Civil Infrastructure and Manpower. Serving Bihar and beyond.</p>
+<a href="#divisions" class="btn">EXPLORE OUR DIVISIONS</a>
+<a href="#contact" class="btn btn-outline">CONTACT US</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+<div>
+<div class="eyebrow">ABOUT OUR COMPANY</div>
+<h2>Building Ideas Into <span class="gold-text">Reality</span></h2>
+<p>Skybricks Infrastructure & Manpower is focused on delivering professional solutions across architecture, civil infrastructure and workforce services.</p>
+<p>Our approach combines technical knowledge, thoughtful planning, quality-focused execution and dependable project support.</p>
+<p>We work to understand every client's requirements and provide suitable solutions for residential, commercial and infrastructure projects.</p>
+<a href="#contact" class="btn">DISCUSS YOUR PROJECT</a>
+</div>
+<div class="highlight">
+<strong>10+</strong>
+<h3>Years of Experience</h3>
+<p>Professional commitment, quality and dependable service.</p>
+<hr style="border-color:#d5ad58;margin:20px 0">
+<strong>03</strong>
+<h3>Core Business Divisions</h3>
+<p>Architecture | Civil Infra | Manpower</p>
+</div>
+</div>
+</section>
+
+<section class="divisions" id="divisions">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">OUR BUSINESS STRUCTURE</div>
+<h2>Our <span class="gold-text">Three Divisions</span></h2>
+<p>Select a division to explore its services and capabilities.</p>
+</div>
+
+<div class="division-buttons">
+<button class="division-btn active" data-division="architecture">
+<span>⌂</span> ARCHITECTURE
+</button>
+<button class="division-btn" data-division="civil">
+<span>▥</span> CIVIL INFRA
+</button>
+<button class="division-btn" data-division="manpower">
+<span>♙</span> MANPOWER
+</button>
+</div>
+
+<div class="details-panel" id="divisionDetails" aria-live="polite">
+<h3>Architecture & Design</h3>
+<p>Creative and functional architectural solutions, from planning to detailed design documentation.</p>
+<ul>
+<li>Architectural planning</li>
+<li>2D floor plans</li>
+<li>3D elevation concepts</li>
+<li>Building design coordination</li>
+<li>Working drawings</li>
+<li>Residential and commercial design</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">WHAT WE OFFER</div>
+<h2>Our <span class="gold-text">Key Services</span></h2>
+<p>Integrated support for building and infrastructure requirements.</p>
+</div>
+<div class="service-grid">
+<div class="service-card">
+<div class="icon">⌂</div>
+<h3>Architectural Development</h3>
+<p>Building planning, design concepts, floor plans, elevations and design documentation.</p>
+</div>
+<div class="service-card">
+<div class="icon">▥</div>
+<h3>Civil Infrastructure</h3>
+<p>Civil works, construction support, site coordination and infrastructure development.</p>
+</div>
+<div class="service-card">
+<div class="icon">♙</div>
+<h3>Manpower Solutions</h3>
+<p>Skilled, semi-skilled and technical workforce support for project requirements.</p>
+</div>
+<div class="service-card">
+<div class="icon">▤</div>
+<h3>Project Coordination</h3>
+<p>Planning assistance, coordination and project-related support.</p>
+</div>
+<div class="service-card">
+<div class="icon">◈</div>
+<h3>Technical Support</h3>
+<p>Technical personnel and professional support according to project needs.</p>
+</div>
+<div class="service-card">
+<div class="icon">✓</div>
+<h3>Quality Focus</h3>
+<p>Attention to specifications, communication and professional working standards.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="why">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">THE SKYBRICKS APPROACH</div>
+<h2>Why <span class="gold-text">Choose Us?</span></h2>
+<p>Professional values that guide our work.</p>
+</div>
+<div class="why-grid">
+<div class="why-card">
+<h3>Experience</h3>
+<p>More than 10 years of professional experience in our business fields.</p>
+</div>
+<div class="why-card">
+<h3>Integrated Services</h3>
+<p>Architecture, civil infrastructure and manpower under one business identity.</p>
+</div>
+<div class="why-card">
+<h3>Client Focus</h3>
+<p>Solutions based on project requirements and clear communication.</p>
+</div>
+<div class="why-card">
+<h3>Professional Approach</h3>
+<p>Organized planning and coordination for project needs.</p>
+</div>
+<div class="why-card">
+<h3>Quality Commitment</h3>
+<p>Focus on dependable service and professional standards.</p>
+</div>
+<div class="why-card">
+<h3>Service Reach</h3>
+<p>Based in Bihar, serving clients in Bihar and beyond.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">LET'S CONNECT</div>
+<h2>Start Your <span class="gold-text">Project</span></h2>
+<p>Contact us for architecture, civil infrastructure and manpower inquiries.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Contact Information</h3>
+<p><strong>Company:</strong><br>Skybricks Infrastructure & Manpower</p>
+<p><strong>Phone:</strong><br><a href="tel:+918076330338">+91 80763 30338</a></p>
+<p><strong>WhatsApp:</strong><br><a href="https://wa.me/918076330338">Chat with Skybricks</a></p>
+<p><strong>Email:</strong><br><a href="mailto:skybricksinfrastructure@gmail.com">skybricksinfrastructure@gmail.com</a></p>
+<p><strong>Address:</strong><br>04, Bharauli, Guthani, Siwan, Bihar</p>
+<p><strong>Service Area:</strong><br>Bihar and beyond</p>
+</div>
+
+<form id="whatsappForm">
+<h3>Project Inquiry Form</h3>
+
+<label for="name">Full Name *</label>
+<input id="name" name="name" placeholder="Your name" required>
+
+<label for="phone">Mobile Number *</label>
+<input id="phone" name="phone" type="tel" placeholder="Your mobile number" required>
+
+<label for="service">Select Division *</label>
+<select id="service" name="service" required>
+<option value="">Choose division</option>
+<option>Architecture</option>
+<option>Civil Infra</option>
+<option>Manpower</option>
+</select>
+
+<label for="projectType">Project Type *</label>
+<select id="projectType" name="projectType" required>
+<option value="">Choose project type</option>
+<option>Residential</option>
+<option>Commercial</option>
+<option>Industrial</option>
+<option>Infrastructure</option>
+<option>Manpower Requirement</option>
+<option>Other</option>
+</select>
+
+<label for="location">Project Location</label>
+<input id="location" name="location" placeholder="City / District / State">
+
+<label for="details">Project Details</label>
+<textarea id="details" name="details" placeholder="Describe your requirements"></textarea>
+
+<button class="btn" type="submit">SEND INQUIRY VIA WHATSAPP</button>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p><strong>SKYBRICKS INFRASTRUCTURE & MANPOWER</strong></p>
+<p>Architecture | Civil Infra | Manpower</p>
+<p>Architectural Developments Building The Future</p>
+<p>© <span id="year"></span> Skybricks. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918076330338" target="_blank" rel="noopener">WhatsApp Us</a>
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  const form = document.getElementById("whatsappForm");
+const divisionContent = {
+ architecture: {
+  title:"Architecture & Design",
+  description:"Creative and functional architectural solutions, from planning to detailed design documentation.",
+  items:["Architectural planning","2D floor plans","3D elevation concepts","Building design coordination","Working drawings","Residential and commercial design"]
+ },
+ civil: {
+  title:"Civil Infrastructure",
+  description:"Infrastructure and construction-related services with focus on planning, coordination and dependable project support.",
+  items:["Civil construction support","Infrastructure development","Site coordination","Project supervision support","Construction planning","Quality-focused coordination"]
+ },
+ manpower: {
+  title:"Manpower Solutions",
+  description:"Workforce support for projects requiring skilled, semi-skilled and technical personnel.",
+  items:["Skilled workforce","Semi-skilled workforce","Technical manpower","Construction personnel","Project workforce support","Manpower coordination"]
+ }
+};
 
-  if (!form) return;
-
-  form.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const service = document.getElementById("service").value;
-    const projectType = document.getElementById("projectType").value;
-    const location = document.getElementById("location").value.trim();
-    const details = document.getElementById("details").value.trim();
-
-    if (!name || !phone || !service || !projectType) {
-      alert("Please complete all required fields.");
-      return;
-    }
-
-    const message = 
-      "HELLO SKYBRICKS INFRASTRUCTURE & MANPOWER\n\n" +
-      "NEW WEBSITE INQUIRY\n\n" +
-      "Name: " + name + "\n" +
-      "Phone: " + phone + "\n" +
-      "Division: " + service + "\n" +
-      "Project Type: " + projectType + "\n" +
-      "Location: " + (location || "Not provided") + "\n" +
-      "Details: " + (details || "Not provided");
-
-    const url =
-      "https://wa.me/918076330338?text=" +
-      encodeURIComponent(message);
-
-    window.location.href = url;
-
+document.querySelectorAll(".division-btn").forEach(function(button){
+ button.addEventListener("click",function(){
+  document.querySelectorAll(".division-btn").forEach(function(item){
+   item.classList.remove("active");
   });
+  button.classList.add("active");
 
+  const data=divisionContent[button.dataset.division];
+  const panel=document.getElementById("divisionDetails");
+
+  panel.innerHTML=
+   "<h3>"+data.title+"</h3>"+
+   "<p>"+data.description+"</p>"+
+   "<ul>"+data.items.map(function(item){
+    return "<li>"+item+"</li>";
+   }).join("")+"</ul>";
+ });
+});
+
+document.getElementById("whatsappForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const service=document.getElementById("service").value;
+ const projectType=document.getElementById("projectType").value;
+ const location=document.getElementById("location").value.trim();
+ const details=document.getElementById("details").value.trim();
+
+ if(!name || !phone || !service || !projectType){
+  alert("Please complete all required fields.");
+  return;
+ }
+
+ const message=
+ "HELLO SKYBRICKS INFRASTRUCTURE & MANPOWER\n\n"+
+ "NEW WEBSITE INQUIRY\n\n"+
+ "Name: "+name+"\n"+
+ "Phone: "+phone+"\n"+
+ "Division: "+service+"\n"+
+ "Project Type: "+projectType+"\n"+
+ "Location: "+(location || "Not provided")+"\n"+
+ "Details: "+(details || "Not provided");
+
+ const url="https://wa.me/918076330338?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
 });
 </script>
+
+</body>
+</html>
